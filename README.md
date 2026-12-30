@@ -31,3 +31,4 @@ Compatible with Laravel 10–12 and PHP 8.1–8.4.
 
 - Models instantiated for resources must use `Illuminate\Database\Eloquent\Factories\HasFactory`.
 - When route names are missing, operationId falls back to `<method>_<uri>`.
+- Examples made up from validation rules come from the application's Faker generator. Seed it (`mt_srand()` or `app(Faker\Generator::class)->seed()`) before generating to get the same document every time; without a seed, the examples change from one run to the next.

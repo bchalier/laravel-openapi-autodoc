@@ -26,7 +26,8 @@
   },
   "require-dev": {
     "fakerphp/faker": "^1.24",
-    "phpunit/phpunit": "^10.5"
+    "phpunit/phpunit": "^10.5|^11.5|^12.0",
+    "orchestra/testbench": "^8.0|^9.0|^10.0|^11.0"
   },
   "autoload": {
     "files": [
@@ -34,6 +35,11 @@
     ],
     "psr-4": {
       "Bchalier\\LaravelOpenapiDoc\\App\\": "app"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "Bchalier\\LaravelOpenapiDoc\\Tests\\": "tests"
     }
   },
   "extra": {

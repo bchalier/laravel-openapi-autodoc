@@ -4,7 +4,6 @@ namespace Bchalier\LaravelOpenapiDoc\App\Models;
 
 use Bchalier\LaravelOpenapiDoc\App\Contracts\Parsable;
 use Closure;
-use Faker\Factory;
 use Faker\Generator;
 use Illuminate\Contracts\Validation\Rule as RuleContract;
 use Illuminate\Contracts\Validation\ValidationRule as ModernValidationRule;
@@ -49,6 +48,10 @@ class ValidationExtractor
 
     protected array $rules = [];
 
+    /**
+     * The application's own Faker generator, shared by every extractor: one of their own would reseed PHP's random
+     * numbers when it is freed, so an application that seeds them gets different examples from one run to the next.
+     */
     protected Generator $faker;
 
     protected Translator $translator;
@@ -67,7 +70,7 @@ class ValidationExtractor
      */
     public function __construct(?string $name)
     {
-        $this->faker = Factory::create();
+        $this->faker = app(Generator::class);
         $this->setName($name);
 
         $this->translator = app('translator');
